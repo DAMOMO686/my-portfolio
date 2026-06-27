@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>李云龙 · 个人作品集</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{navy:{900:'#050816',800:'#0a0e27',700:'#111439',600:'#1a1e4e'},nebula:{400:'#818cf8',500:'#6d28d9',600:'#4c1d95'}},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:#050816;color:#e2e8f0;overflow-x:hidden}
+.bg-grid{background-image:linear-gradient(rgba(99,102,241,.06)1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.06)1px,transparent 1px);background-size:60px 60px}
+.glass{background:rgba(255,255,255,.03);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.06);box-shadow:0 1px 2px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.04);transition:all .4s cubic-bezier(.25,.1,.25,1)}
+.glass:hover{background:rgba(255,255,255,.06);border-color:rgba(129,140,248,.25);box-shadow:0 4px 16px rgba(0,0,0,.12),0 8px 32px rgba(99,102,241,.06),inset 0 1px 0 rgba(255,255,255,.04);transform:translateY(-2px)}
+.gradient-text{background:linear-gradient(135deg,#60a5fa,#a78bfa,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.orb-1{width:420px;height:420px;background:radial-gradient(circle,rgba(96,165,250,.18),transparent 70%);top:-8%;left:-6%;animation:float 14s ease-in-out infinite}
+.orb-2{width:360px;height:360px;background:radial-gradient(circle,rgba(109,40,217,.18),transparent 70%);bottom:4%;right:-4%;animation:float 18s ease-in-out infinite reverse}
+.orb-3{width:280px;height:280px;background:radial-gradient(circle,rgba(192,132,252,.10),transparent 70%);top:40%;left:50%;animation:float 16s ease-in-out infinite 2s}
+@keyframes float{0%,100%{transform:translate(0,0)scale(1)}33%{transform:translate(30px,-40px)scale(1.08)}66%{transform:translate(-20px,20px)scale(.94)}}
+.reveal{opacity:0;transform:translateY(48px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.show{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.project-card{overflow:hidden;transition:all .5s cubic-bezier(.25,.1,.25,1),box-shadow .5s cubic-bezier(.25,.1,.25,1)}
+.project-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.2),0 2px 10px rgba(0,0,0,.1),0 0 0 1px rgba(129,140,248,.08),inset 0 1px 0 rgba(255,255,255,.04)}.project-card:active{transform:scale(.985);transition-duration:.15s}
+.project-img{transition:transform .8s cubic-bezier(.25,.1,.25,1)}
+.project-card:hover .project-img{transform:scale(1.03)}
+.btn-gradient{position:relative;isolation:isolate}
+.btn-gradient::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(135deg,#60a5fa,#a78bfa,#c084fc);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.input-field{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);transition:border-color .3s,box-shadow .3s}
+.input-field:focus{border-color:#818cf8;box-shadow:0 0 0 3px rgba(129,140,248,.15);outline:none}
+.btn-submit.loading .btn-text{opacity:0}
+.btn-submit.loading .spinner{display:block}
+/* New project card - liquid glass */
+.add-project-card {
+  border:1.5px solid rgba(255,255,255,.08) !important;
+  display:flex; align-items:center; justify-content:center;
+  min-height:0; aspect-ratio:unset;
+  position:relative; overflow:hidden;
+}
+.add-project-card::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 30% 20%, rgba(99,102,241,.12) 0%, transparent 60%),
+             radial-gradient(ellipse at 70% 80%, rgba(139,92,246,.08) 0%, transparent 60%);
+  opacity:0; transition:opacity .5s ease;
+}
+.add-project-card::after {
+  content:''; position:absolute; inset:-1px;
+  background:linear-gradient(135deg, rgba(99,102,241,.2), transparent 40%, rgba(139,92,246,.15));
+  border-radius:inherit; z-index:-1; opacity:0; transition:opacity .4s;
+}
+.add-project-card:hover::before,
+.add-project-card:hover::after { opacity:1; }
+.add-project-card:hover {
+  border-color:rgba(129,140,248,.35) !important;
+  box-shadow:0 0 40px rgba(99,102,241,.15), inset 0 0 30px rgba(99,102,241,.05);
+  transform:scale(1.02);
+}
+.add-project-card .plus-icon {
+  font-size:52px; font-weight:200; color:rgba(255,255,255,.15);
+  transition:all .4s cubic-bezier(.22,1,.36,1);
+  line-height:1;
+}
+.add-project-card:hover .plus-icon {
+  color:rgba(129,140,248,.55);
+  transform:scale(1.1);
+}
+.add-project-card .plus-label {
+  font-size:14px; color:rgba(255,255,255,.15);
+  transition:all .4s cubic-bezier(.22,1,.36,1);
+}
+.add-project-card:hover .plus-label { color:rgba(129,140,248,.45); }
+
+/* Upload modal */
+.modal-overlay {
+  position:fixed; inset:0; z-index:100;
+  background:rgba(0,0,0,.7); backdrop-filter:blur(4px);
+  display:none; align-items:center; justify-content:center; padding:20px;
+}
+.modal-overlay.open { display:flex; }
+.modal-content {
+  background:rgba(15,15,30,.95);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:20px; padding:32px;
+  width:100%; max-width:440px;
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+.modal-content h2 {
+  font-size:20px; font-weight:700; color:#fff; margin-bottom:20px;
+}
+.modal-close {
+  position:absolute; top:16px; right:16px;
+  width:32px; height:32px; border:none; border-radius:10px;
+  background:rgba(255,255,255,.06); color:rgba(255,255,255,.5);
+  cursor:pointer; font-size:18px; display:flex; align-items:center; justify-content:center;
+  transition:all .2s;
+}
+.modal-close:hover { background:rgba(255,255,255,.12); color:#fff; }
+.modal-field {
+  margin-bottom:16px;
+}
+.modal-field label {
+  display:block; font-size:12px; color:rgba(255,255,255,.5); margin-bottom:6px; font-weight:500;
+}
+.modal-field input, .modal-field textarea {
+  width:100%; padding:10px 14px; border-radius:10px; font-size:14px;
+  background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
+  color:#e2e8f0; outline:none; font-family:inherit;
+  transition:border-color .3s;
+}
+.modal-field input:focus, .modal-field textarea:focus {
+  border-color:#818cf8; box-shadow:0 0 0 3px rgba(129,140,248,.12);
+}
+.modal-field input::placeholder, .modal-field textarea::placeholder { color:rgba(148,163,184,.3); }
+.modal-field textarea { resize:vertical; }
+.modal-submit {
+  width:100%; padding:12px; border:none; border-radius:12px;
+  background:linear-gradient(135deg,#3b82f6,#8b5cf6);
+  color:#fff; font-weight:600; font-size:14px; cursor:pointer;
+  transition:opacity .2s; margin-top:4px;
+}
+.modal-submit:hover { opacity:.85; }
+
+</style>
+</head>
+<body class="bg-grid">
+<div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+
+<!-- NAV -->
+<nav class="fixed top-0 inset-x-0 z-50 glass border-b border-white/5">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#" class="text-lg font-bold tracking-tight gradient-text">李云龙<span class="text-white/40 font-light">.</span></a>
+    <div class="hidden sm:flex items-center gap-8 text-sm text-slate-300">
+      <a href="#projects" class="hover:text-white transition-colors">项目</a>
+      <a href="#contact" class="hover:text-white transition-colors">联系</a>
+      <a href="#" class="btn-gradient px-5 py-2 rounded-full text-sm font-medium text-white hover:brightness-110 transition-all">简历</a>
+    </div>
+    <button id="menuToggle" class="sm:hidden flex flex-col gap-1.5 p-2" aria-label="菜单">
+      <span class="block w-5 h-0.5 bg-slate-300 rounded transition-all"></span>
+      <span class="block w-5 h-0.5 bg-slate-300 rounded transition-all"></span>
+      <span class="block w-5 h-0.5 bg-slate-300 rounded transition-all"></span>
+    </button>
+  </div>
+  <div id="mobileMenu" class="sm:hidden hidden glass border-t border-white/5 px-6 py-4 flex flex-col gap-4 text-sm text-slate-300">
+    <a href="#projects" class="hover:text-white transition-colors" onclick="closeMobileMenu()">项目</a>
+    <a href="#contact" class="hover:text-white transition-colors" onclick="closeMobileMenu()">联系</a>
+    <a href="#" class="text-white font-medium">简历</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center px-6 pt-20 pb-24 overflow-hidden">
+  <div class="relative z-10 max-w-4xl mx-auto text-center">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs text-indigo-300 mb-8 reveal">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span>开放合作中 · 2026</span>
+    </div>
+    <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold leading-[1.08] tracking-tight mb-6 reveal reveal-delay-1">
+      <span class="block">构建</span>
+      <span class="gradient-text">令人惊艳</span>
+      <span class="block">的数字体验</span>
+    </h1>
+    <p class="max-w-2xl mx-auto text-lg sm:text-xl text-slate-400 leading-relaxed mb-10 reveal reveal-delay-2">
+      Vibe Coder / AI 产品经理<br class="hidden sm:block">
+      专注于 AI 应用开发、创意交互与 Vibe Coding
+    </p>
+    <div class="flex flex-wrap justify-center gap-4 reveal reveal-delay-3">
+      <a href="#projects" class="px-8 py-3.5 rounded-full font-semibold text-sm bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg shadow-purple-600/25 hover:shadow-purple-500/40 hover:scale-[1.03] transition-all duration-300">查看作品 →</a>
+      <a href="#contact" class="btn-gradient px-8 py-3.5 rounded-full font-semibold text-sm text-white/90 hover:text-white transition-all">联系我</a>
+    </div>
+    <div class="absolute bottom-10 inset-x-0 flex justify-center animate-bounce">
+      <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="relative px-6 py-28 max-w-6xl mx-auto">
+  <div class="text-center mb-16 reveal">
+    <span class="text-xs font-semibold tracking-[.2em] uppercase text-indigo-400">精选项目</span>
+    <h2 class="text-3xl sm:text-4xl font-bold mt-3">近期作品</h2>
+    <p class="text-slate-400 mt-3 max-w-lg mx-auto">每一个项目都是一次 Vibe 创作，在 AI 与创意之间寻找最佳体验</p>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    <a href="game.html" class="project-card group glass rounded-2xl overflow-hidden reveal reveal-delay-1 block cursor-pointer hover:scale-[1.02] transition-transform duration-300">
+      <div class="aspect-[16/10] overflow-hidden bg-navy-700 flex items-center justify-center">
+        <div class="project-img w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-500/30 via-indigo-500/20 to-purple-500/30">
+          <svg class="w-16 h-16 text-indigo-300/60" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </div>
+      </div>
+      <div class="p-6">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300">游戏</span>
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">Canvas</span>
+        </div>
+        <h3 class="text-lg font-semibold text-white mb-1.5">像素风避障游戏</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">一款复古像素风格的浏览器小游戏，使用 Canvas 实现碰撞检测与动态难度系统。</p>
+        <span class="inline-block mt-3 text-xs text-indigo-400/80 font-medium">点击打开 →</span>
+      </div>
+    </a>
+
+    <a href="card.html" class="project-card group glass rounded-2xl overflow-hidden reveal reveal-delay-2 block cursor-pointer hover:scale-[1.02] transition-transform duration-300">
+      <div class="aspect-[16/10] overflow-hidden bg-navy-700 flex items-center justify-center">
+        <div class="project-img w-full h-full flex items-center justify-center bg-gradient-to-br from-purple-500/30 via-pink-500/20 to-rose-500/30">
+          <svg class="w-16 h-16 text-indigo-300/60" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+      </div>
+      <div class="p-6">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300">工具</span>
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">AI</span>
+        </div>
+        <h3 class="text-lg font-semibold text-white mb-1.5">AI 个人名片</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">基于 AI 的智能名片生成器，一键生成个性化数字名片，支持多模板与社交链接。</p>
+        <span class="inline-block mt-3 text-xs text-indigo-400/80 font-medium">点击打开 →</span>
+      </div>
+    </a>
+
+    <a href="chat.html" class="project-card group glass rounded-2xl overflow-hidden reveal reveal-delay-3 block cursor-pointer hover:scale-[1.02] transition-transform duration-300">
+      <div class="aspect-[16/10] overflow-hidden bg-navy-700 flex items-center justify-center">
+        <div class="project-img w-full h-full flex items-center justify-center bg-gradient-to-br from-emerald-500/30 via-teal-500/20 to-cyan-500/30">
+          <svg class="w-16 h-16 text-indigo-300/60" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        </div>
+      </div>
+      <div class="p-6">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300">AI 应用</span>
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-300">GPT</span>
+        </div>
+        <h3 class="text-lg font-semibold text-white mb-1.5">心情写作助手</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">沉浸式 AI 写作润色工具，根据当前心情切换背景氛围，一键为文字注入情绪魔力。</p>
+        <span class="inline-block mt-3 text-xs text-indigo-400/80 font-medium">点击打开 →</span>
+      </div>
+    </a>
+
+
+    <a href="concept-prototype.html" class="project-card group glass rounded-2xl overflow-hidden reveal reveal-delay-1 block cursor-pointer hover:scale-[1.02] transition-transform duration-300">
+      <div class="aspect-[16/10] overflow-hidden bg-navy-700 flex items-center justify-center">
+        <div class="project-img w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-500/30 via-orange-500/20 to-pink-500/30">
+          <svg class="w-16 h-16 text-indigo-300/60" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z"/></svg>
+        </div>
+      </div>
+      <div class="p-6">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">设计</span>
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300">AI</span>
+        </div>
+        <h3 class="text-lg font-semibold text-white mb-1.5">灵感引擎</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">AI 设计灵感搜索工具，智能匹配开发需求与设计灵感，快速输出专业概念方案。</p>
+        <span class="inline-block mt-3 text-xs text-indigo-400/80 font-medium">点击打开 →</span>
+      </div>
+    </a>
+
+
+    <a href="table-maker.html" class="project-card group glass rounded-2xl overflow-hidden reveal reveal-delay-2 block cursor-pointer hover:scale-[1.02] transition-transform duration-300">
+      <div class="aspect-[16/10] overflow-hidden bg-navy-700 flex items-center justify-center">
+        <div class="project-img w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-400/30 via-sky-500/20 to-cyan-600/30">
+          <svg class="w-16 h-16 text-indigo-300/60" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+        </div>
+      </div>
+      <div class="p-6">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300">工具</span>
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300">Web App</span>
+        </div>
+        <h3 class="text-lg font-semibold text-white mb-1.5">表格制作器</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">离线可用的交互式网页表格编辑工具，支持增删行列、导出与 PWA 离线使用。</p>
+        <span class="inline-block mt-3 text-xs text-indigo-400/80 font-medium">点击打开 →</span>
+      </div>
+    </a>
+
+
+
+    <!-- Add project card -->
+    <div id="addProjectCard" class="project-card add-project-card glass rounded-2xl overflow-hidden reveal reveal-delay-1 block cursor-pointer transition-all duration-300" onclick="openUploadModal()" style="display:flex;align-items:center;justify-content:center;min-height:340px;padding:20px;">
+      <div class="text-center">
+        <div class="plus-icon">+</div>
+        <p class="plus-label mt-2">上新作品</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="relative px-6 py-28">
+  <div class="max-w-lg mx-auto">
+    <div class="text-center mb-12 reveal">
+      <span class="text-xs font-semibold tracking-[.2em] uppercase text-indigo-400">保持联系</span>
+      <h2 class="text-3xl sm:text-4xl font-bold mt-3">一起合作</h2>
+      <p class="text-slate-400 mt-3">有想法或项目想要讨论？欢迎随时联系</p>
+    </div>
+    <form id="contactForm" class="space-y-5 reveal reveal-delay-1" novalidate>
+      <div>
+        <label for="name" class="block text-sm font-medium text-slate-300 mb-1.5">姓名</label>
+        <input id="name" name="name" type="text" required class="input-field w-full px-4 py-3 rounded-xl text-sm text-white placeholder-slate-500" placeholder="你的名字">
+      </div>
+      <div>
+        <label for="email" class="block text-sm font-medium text-slate-300 mb-1.5">邮箱</label>
+        <input id="email" name="email" type="email" required class="input-field w-full px-4 py-3 rounded-xl text-sm text-white placeholder-slate-500" placeholder="your@email.com">
+      </div>
+      <div>
+        <label for="message" class="block text-sm font-medium text-slate-300 mb-1.5">信息</label>
+        <textarea id="message" name="message" rows="4" required class="input-field w-full px-4 py-3 rounded-xl text-sm text-white placeholder-slate-500 resize-none" placeholder="你想说什么..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit relative w-full py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-lg shadow-purple-600/20 hover:shadow-purple-500/35 hover:scale-[1.01] transition-all duration-300 overflow-hidden">
+        <span class="btn-text">发送信息 →</span>
+        <svg class="spinner hidden absolute inset-0 mx-auto my-auto w-5 h-5 animate-spin text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>
+      </button>
+      <p id="formSuccess" class="hidden text-center text-sm text-emerald-400 mt-4">✓ 信息已发送，我会尽快回复！</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative border-t border-white/5 px-6 py-10">
+  <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-sm text-slate-500">
+    <p>© 2026 李云龙. All rights reserved.</p>
+    <div class="flex items-center gap-5">
+      <a href="#" class="hover:text-slate-300 transition-colors" aria-label="GitHub">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+      </a>
+      <a href="#" class="hover:text-slate-300 transition-colors" aria-label="Twitter">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="#" class="hover:text-slate-300 transition-colors" aria-label="LinkedIn">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var STORAGE_KEY = 'portfolio_extra_projects';
+
+  function openUploadModal() {
+    document.getElementById('uploadModal').classList.add('open');
+    document.getElementById('newTitle').focus();
+  }
+  window.openUploadModal = openUploadModal;
+
+  window.closeUploadModal = function() {
+    document.getElementById('uploadModal').classList.remove('open');
+    document.getElementById('newTitle').value = '';
+    document.getElementById('newDesc').value = '';
+    document.getElementById('newLink').value = '';
+  };
+
+  // Close on overlay click
+  document.getElementById('uploadModal').addEventListener('click', function(e) {
+    if (e.target === this) closeUploadModal();
+  });
+
+  function loadSavedProjects() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    } catch(e) { return []; }
+  }
+
+  function saveProjects(projects) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+  }
+
+  function createProjectCard(project, isNew) {
+    var link = project.link || '#';
+    var tagAttr = isNew ? ' target="_blank" rel="noopener"' : '';
+    if (!project.link) tagAttr = ' style="pointer-events:none;cursor:default"';
+    
+    var card = document.createElement('a');
+    card.href = project.link || '#';
+    card.className = 'project-card group glass rounded-2xl overflow-hidden block transition-all duration-300';
+    card.style.cssText = 'cursor:' + (project.link ? 'pointer' : 'default') + ';';
+    if (project.link) {
+      card.addEventListener('mouseenter', function() { this.style.transform = 'scale(1.02)'; });
+      card.addEventListener('mouseleave', function() { this.style.transform = ''; });
+    }
+    
+    var tagsHTML = (project.tags || []).map(function(t) {
+      return '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300">' + t + '</span>';
+    }).join('');
+
+    var colors = ['from-blue-500/30 via-indigo-500/20 to-purple-500/30',
+                  'from-purple-500/30 via-pink-500/20 to-rose-500/30',
+                  'from-emerald-500/30 via-teal-500/20 to-cyan-500/30',
+                  'from-amber-500/30 via-orange-500/20 to-pink-500/30',
+                  'from-blue-400/30 via-sky-500/20 to-cyan-600/30'];
+    var color = colors[Math.floor(Math.random() * colors.length)];
+
+    card.innerHTML = 
+      '<div class="aspect-[16/10] overflow-hidden bg-navy-700 flex items-center justify-center">' +
+        '<div class="w-full h-full flex items-center justify-center bg-gradient-to-br ' + color + '" style="transition:transform .6s cubic-bezier(.22,1,.36,1)">' +
+          '<span class="text-5xl opacity-30">✨</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="p-6">' +
+        '<div class="flex items-center gap-2 mb-2">' + tagsHTML + '</div>' +
+        '<h3 class="text-lg font-semibold text-white mb-1.5">' + project.title + '</h3>' +
+        '<p class="text-sm text-slate-400 leading-relaxed">' + project.desc + '</p>' +
+        (project.link ? '<span class="inline-block mt-3 text-xs text-indigo-400/80 font-medium">点击打开 →</span>' : '') +
+      '</div>';
+    
+    return card;
+  }
+
+  window.addNewProject = function() {
+    var title = document.getElementById('newTitle').value.trim();
+    var desc = document.getElementById('newDesc').value.trim();
+    var link = document.getElementById('newLink').value.trim();
+
+    if (!title) {
+      alert('请填写作品名称');
+      return;
+    }
+    if (!desc) {
+      alert('请填写作品描述');
+      return;
+    }
+
+    var project = {
+      title: title,
+      desc: desc,
+      link: link,
+      tags: ['新作品']
+    };
+
+    var projects = loadSavedProjects();
+    projects.push(project);
+    saveProjects(projects);
+
+    // Insert card before the add card
+    var addCard = document.getElementById('addProjectCard');
+    var card = createProjectCard(project, true);
+    addCard.parentNode.insertBefore(card, addCard);
+
+    closeUploadModal();
+  };
+
+  // Load saved projects on page load
+  function renderSavedProjects() {
+    var projects = loadSavedProjects();
+    var addCard = document.getElementById('addProjectCard');
+    projects.forEach(function(p) {
+      var card = createProjectCard(p, true);
+      addCard.parentNode.insertBefore(card, addCard);
+    });
+  }
+
+  renderSavedProjects();
+})();
+</script>
+
+
+<script>
+(function(){
+  var dot=document.getElementById('cursorDot');
+  if(dot){var dt;document.addEventListener('mousemove',function(e){dot.style.transform='translate('+(e.clientX-4)+'px,'+(e.clientY-4)+'px)';dot.style.opacity='1';clearTimeout(dt);dt=setTimeout(function(){dot.style.opacity='0'},3000)});document.addEventListener('mouseleave',function(){dot.style.opacity='0'})}
+
+  var mt=document.getElementById('menuToggle'),mm=document.getElementById('mobileMenu');
+  if(mt&&mm){mt.addEventListener('click',function(e){e.stopPropagation();mm.classList.toggle('hidden')})}
+  window.closeMobileMenu=function(){if(mm)mm.classList.add('hidden')};
+  if(mm){window.addEventListener('scroll',function(){if(!mm.classList.contains('hidden'))mm.classList.add('hidden')});document.addEventListener('click',function(e){if(!mm.classList.contains('hidden')&&!e.target.closest('nav'))mm.classList.add('hidden')})}
+
+  var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('show')})},{threshold:.10,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+
+  var form=document.getElementById('contactForm'),succ=document.getElementById('formSuccess');
+  if(form){form.addEventListener('submit',function(e){e.preventDefault();var btn=form.querySelector('.btn-submit');btn.classList.add('loading');setTimeout(function(){btn.classList.remove('loading');form.reset();succ.classList.remove('hidden');setTimeout(function(){succ.classList.add('hidden')},4000)},1400)})}
+})();
+</script>
+
+<!-- AI 小工具 -->
+<div id="aiWidget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3" style="font-family:'Inter',system-ui,sans-serif">
+  <div id="aiDialog" class="hidden w-[340px] max-w-[calc(100vw-3rem)] rounded-2xl overflow-hidden shadow-2xl shadow-purple-900/30 mb-2" style="background:rgba(255,255,255,0.04);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:linear-gradient(135deg,rgba(59,130,246,0.35),rgba(139,92,246,0.35));border-bottom:1px solid rgba(255,255,255,0.06);">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#60a5fa,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0">AI</span>
+        <div>
+          <p style="font-size:14px;font-weight:500;color:#fff;line-height:1.3">李云龙 AI</p>
+          <p style="font-size:10px;color:rgba(52,211,153,.8)">在线</p>
+        </div>
+      </div>
+      <button id="aiClose" style="width:28px;height:28px;border:none;background:transparent;color:rgba(255,255,255,.5);cursor:pointer;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.5)'">✕</button>
+    </div>
+    <div id="aiMessages" style="padding:16px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:flex-start;gap:10px">
+        <span style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#60a5fa,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;margin-top:2px">AI</span>
+        <div style="background:rgba(255,255,255,0.05);border-radius:14px;border-top-left-radius:4px;padding:10px 14px;font-size:13px;color:rgba(226,232,240,.9);line-height:1.6">
+          你好！我是 <span style="color:#a78bfa;font-weight:500">李云龙</span> 的 AI 助手 👋<br>有什么可以帮你的吗？
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.06);padding:12px;display:flex;gap:8px">
+      <input id="aiInput" type="text" style="flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:10px 14px;font-size:13px;color:#fff;outline:none" placeholder="输入你的问题...">
+      <button id="aiSend" style="width:38px;height:38px;border:none;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:opacity .2s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+  <button id="aiToggle" style="width:56px;height:56px;border:none;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(139,92,246,.35);transition:all .3s ease;font-size:24px" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'" onmousedown="this.style.transform='scale(.94)'" onmouseup="this.style.transform='scale(1)'">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+  </button>
+</div>
+
+<script>
+(function(){
+  var toggle=document.getElementById('aiToggle');
+  var dialog=document.getElementById('aiDialog');
+  var closeBtn=document.getElementById('aiClose');
+  var sendBtn=document.getElementById('aiSend');
+  var input=document.getElementById('aiInput');
+  var msgs=document.getElementById('aiMessages');
+
+  var reply='你好！我是 李云龙 的 AI 助手。由于我还没接入大脑，请直接联系我的主人：3263359299@qq.com';
+
+  toggle.addEventListener('click',function(){dialog.classList.toggle('hidden')});
+  closeBtn.addEventListener('click',function(){dialog.classList.add('hidden')});
+
+  function addMsg(text,user){
+    var d=document.createElement('div');
+    d.style.cssText='display:flex;align-items:flex-start;gap:10px'+(user?';flex-direction:row-reverse':'');
+    var a='<span style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#60a5fa,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;margin-top:2px">'+(user?'U':'AI')+'</span>';
+    var b='<div style="background:'+(user?'rgba(99,102,241,0.15);border-radius:14px;border-top-right-radius:4px':'rgba(255,255,255,0.05);border-radius:14px;border-top-left-radius:4px')+';padding:10px 14px;font-size:13px;color:rgba(226,232,240,.9);line-height:1.6;max-width:80%">'+text+'</div>';
+    d.innerHTML=user?b+a:a+b;
+    msgs.appendChild(d);
+    msgs.scrollTop=msgs.scrollHeight;
+  }
+
+  function send(){
+    var t=input.value.trim();
+    if(!t)return;
+    addMsg(t,true);
+    input.value='';
+    setTimeout(function(){addMsg(reply,false)},600);
+  }
+
+  sendBtn.addEventListener('click',send);
+  input.addEventListener('keydown',function(e){if(e.key==='Enter')send()});
+})();
+</script>
+
+
+<!-- Upload Modal -->
+<div class="modal-overlay" id="uploadModal">
+  <div class="modal-content" style="position:relative;">
+    <button class="modal-close" onclick="closeUploadModal()">✕</button>
+    <h2>上传新作品</h2>
+    <div class="modal-field">
+      <label>作品名称</label>
+      <input id="newTitle" placeholder="例如：我的新项目">
+    </div>
+    <div class="modal-field">
+      <label>描述</label>
+      <textarea id="newDesc" rows="2" placeholder="简短描述项目功能..."></textarea>
+    </div>
+    <div class="modal-field">
+      <label>链接地址 (可选)</label>
+      <input id="newLink" placeholder="https://example.com">
+    </div>
+    <button class="modal-submit" onclick="addNewProject()">添加作品</button>
+  </div>
+</div>
+
+</body>
+</html>
